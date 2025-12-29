@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Band Wala Hyderabad Pro - Complete Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: #334155;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ===== LAYOUT CONTAINERS ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .app-container {
+            display: none;
+        }
+
+        .app-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .login-subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .login-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .login-option {
+            background: var(--light);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .login-option:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.1);
+        }
+
+        .login-option.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #7c3aed10, #0ea5e910);
+        }
+
+        .login-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .login-form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .app-header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            background: var(--light);
+            padding: 5px;
+            border-radius: 12px;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            font-weight: 500;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== CUSTOMER APP ===== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 60px 18px 25px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 20px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .bands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .band-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .band-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .band-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .band-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .band-content {
+            padding: 25px;
+        }
+
+        .band-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .band-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .band-category {
+            display: inline-block;
+            padding: 6px 15px;
+            background: linear-gradient(135deg, var(--primary)10, var(--secondary)10);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .band-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .band-rating {
+            color: #fbbf24;
+            font-size: 14px;
+        }
+
+        .band-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* ===== BAND DASHBOARD ===== */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            color: var(--gray);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: linear-gradient(135deg, var(--primary)10, var(--secondary)10);
+            color: var(--primary);
+        }
+
+        .dashboard-content {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--light), white);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .stat-box.earning {
+            border-left-color: var(--success);
+        }
+
+        .stat-box.pending {
+            border-left-color: var(--accent);
+        }
+
+        .stat-box.cancelled {
+            border-left-color: var(--danger);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--light);
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ===== ADMIN DASHBOARD ===== */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .admin-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* ===== FORMS & MODALS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: var(--light);
+            color: var(--danger);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .stats-bar,
+            .admin-grid,
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .bands-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .stats-bar,
+            .admin-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== LOGIN SCREEN ===== -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-guitar"></i>
+            </div>
+            <h1 class="login-title">Band Wala Hyderabad Pro</h1>
+            <p class="login-subtitle">Complete Booking & Management System</p>
+            
+            <div class="login-options">
+                <div class="login-option active" data-role="customer">
+                    <div class="login-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Customer</h3>
+                    <p>Book Bands</p>
+                </div>
+                
+                <div class="login-option" data-role="band">
+                    <div class="login-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Band Owner</h3>
+                    <p>Manage Bookings</p>
+                </div>
+                
+                <div class="login-option" data-role="admin">
+                    <div class="login-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Admin</h3>
+                    <p>Manage System</p>
+                </div>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label id="loginLabel">Enter Phone Number</label>
+                    <input type="tel" class="form-control" id="loginPhone" placeholder="+91 98765 43210" required>
+                </div>
+                
+                <div class="form-group" id="passwordGroup" style="display: none;">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Enter password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Enter System
+                </button>
+            </form>
+            
+            <div style="margin-top: 30px; font-size: 14px; color: var(--gray);">
+                <p><i class="fas fa-info-circle"></i> Demo Numbers:</p>
+                <p>• Customer: Any number</p>
+                <p>• Band: 9876543210 (pw: band123)</p>
+                <p>• Admin: 9999999999 (pw: admin123)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CUSTOMER APP ===== -->
+    <div class="app-container" id="customerApp">
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="#" class="nav-brand">
+                        <i class="fas fa-guitar"></i>
+                        Band Wala Hyderabad
+                    </a>
+                    
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" data-tab="home">Home</button>
+                        <button class="nav-tab" data-tab="bookings">My Bookings</button>
+                        <button class="nav-tab" data-tab="profile">Profile</button>
+                    </div>
+                    
+                    <div class="user-menu">
+                        <div class="user-avatar" onclick="openModal('profileModal')">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <button class="btn btn-secondary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="customer-content">
+            <!-- Home Tab -->
+            <div class="tab-content active" data-tab="home">
+                <section class="hero-section">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Book Hyderabad's Best Bands</h1>
+                            <p class="hero-subtitle">Wedding Bands • Bhajan Mandali • DJ • Fusion • Live Events</p>
+                            
+                            <div class="search-bar">
+                                <input type="text" class="search-input" id="searchBands" placeholder="Search for bands, categories, or locations...">
+                                <div class="search-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="container">
+                    <div class="stats-bar">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalBands">45</div>
+                            <div class="stat-label">Verified Bands</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">₹15K</div>
+                            <div class="stat-label">Starting Price</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4.8</div>
+                            <div class="stat-label">Avg Rating</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2,345</div>
+                            <div class="stat-label">Successful Bookings</div>
+                        </div>
+                    </div>
+
+                    <div class="bands-grid" id="bandsGrid">
+                        <!-- Bands will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div class="tab-content" data-tab="bookings">
+                <div class="container" style="padding: 40px 0;">
+                    <h2 style="margin-bottom: 30px; font-size: 28px; color: var(--dark);">My Bookings</h2>
+                    <div class="table-container">
+                        <table id="customerBookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>Band</th>
+                                    <th>Event Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Bookings will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content" data-tab="profile">
+                <div class="container" style="padding: 40px 0;">
+                    <h2 style="margin-bottom: 30px; font-size: 28px; color: var(--dark);">My Profile</h2>
+                    <div style="background: white; padding: 40px; border-radius: 18px; box-shadow: var(--shadow);">
+                        <form id="customerProfileForm">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px;">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" class="form-control" id="customerName" value="Rajesh Kumar">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" class="form-control" id="customerPhone" value="9876543210">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control" id="customerEmail" value="rajesh@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" class="form-control" id="customerLocation" value="Hyderabad">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: auto;">
+                                <i class="fas fa-save"></i> Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BAND DASHBOARD ===== -->
+    <div class="app-container" id="bandApp">
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="#" class="nav-brand">
+                        <i class="fas fa-music"></i>
+                        Band Dashboard
+                    </a>
+                    
+                    <div class="user-menu">
+                        <div class="user-avatar" style="background: linear-gradient(135deg, var(--accent), #f59e0b);">
+                            <i class="fas fa-drum"></i>
+                        </div>
+                        <button class="btn btn-secondary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="dashboard">
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" data-band-tab="overview"><i class="fas fa-chart-line"></i> Overview</a></li>
+                        <li><a href="#" data-band-tab="bookings"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+                        <li><a href="#" data-band-tab="profile"><i class="fas fa-user-cog"></i> Band Profile</a></li>
+                        <li><a href="#" data-band-tab="earnings"><i class="fas fa-rupee-sign"></i> Earnings</a></li>
+                        <li><a href="#" data-band-tab="calendar"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+                    </ul>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Overview Tab -->
+                    <div class="band-tab-content active" data-band-tab="overview">
+                        <div class="dashboard-header">
+                            <h2 class="dashboard-title">Band Overview</h2>
+                            <button class="btn btn-primary" onclick="openModal('newBookingModal')">
+                                <i class="fas fa-plus"></i> New Booking
+                            </button>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <h3 style="color: var(--gray); margin-bottom: 10px;">Total Bookings</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--primary);">24</div>
+                                <div style="color: var(--success); font-size: 14px; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> 12% this month
+                                </div>
+                            </div>
+                            
+                            <div class="stat-box earning">
+                                <h3 style="color: var(--gray); margin-bottom: 10px;">Total Earnings</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--success);">₹3,45,000</div>
+                                <div style="color: var(--success); font-size: 14px; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> 18% this month
+                                </div>
+                            </div>
+                            
+                            <div class="stat-box pending">
+                                <h3 style="color: var(--gray); margin-bottom: 10px;">Pending</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--accent);">5</div>
+                                <div style="color: var(--gray); font-size: 14px; margin-top: 5px;">Need confirmation</div>
+                            </div>
+                            
+                            <div class="stat-box cancelled">
+                                <h3 style="color: var(--gray); margin-bottom: 10px;">Cancelled</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--danger);">2</div>
+                                <div style="color: var(--gray); font-size: 14px; margin-top: 5px;">This month</div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 30px 0 20px; color: var(--dark);">Recent Bookings</h3>
+                        <div class="table-container">
+                            <table id="bandBookingsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Event Date</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Band bookings will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Profile Tab -->
+                    <div class="band-tab-content" data-band-tab="profile">
+                        <div class="dashboard-header">
+                            <h2 class="dashboard-title">Band Profile</h2>
+                            <button class="btn btn-primary" onclick="saveBandProfile()">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-top: 30px;">
+                            <div style="text-align: center;">
+                                <div style="width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 60px;">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <input type="file" id="bandPhotoUpload" style="display: none;">
+                                <button class="btn btn-secondary" onclick="document.getElementById('bandPhotoUpload').click()">
+                                    <i class="fas fa-camera"></i> Change Photo
+                                </button>
+                            </div>
+
+                            <div>
+                                <form id="bandProfileForm">
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                                        <div class="form-group">
+                                            <label>Band Name</label>
+                                            <input type="text" class="form-control" id="bandName" value="Shankar Wedding Band">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Category</label>
+                                            <select class="form-control" id="bandCategory">
+                                                <option>Wedding Band</option>
+                                                <option>Bhajan Mandali</option>
+                                                <option>DJ Services</option>
+                                                <option>Fusion Band</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Contact Number</label>
+                                            <input type="tel" class="form-control" id="bandPhone" value="9876543210">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>WhatsApp Number</label>
+                                            <input type="tel" class="form-control" id="bandWhatsApp" value="9876543210">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Price Range</label>
+                                            <input type="text" class="form-control" id="bandPrice" value="₹50,000 - ₹1,50,000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Location</label>
+                                            <input type="text" class="form-control" id="bandLocation" value="Hyderabad">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        <textarea class="form-control" id="bandDescription" rows="4" style="resize: vertical;">Top wedding band with 200+ weddings experience. Specializing in Telugu and Hindi wedding songs. Complete setup with sound system and lighting.</textarea>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN DASHBOARD ===== -->
+    <div class="app-container" id="adminApp">
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="#" class="nav-brand">
+                        <i class="fas fa-cog"></i>
+                        Admin Dashboard
+                    </a>
+                    
+                    <div class="user-menu">
+                        <div class="user-avatar" style="background: linear-gradient(135deg, var(--danger), #dc2626);">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <button class="btn btn-secondary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="dashboard">
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" data-admin-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#" data-admin-tab="bands"><i class="fas fa-users"></i> Manage Bands</a></li>
+                        <li><a href="#" data-admin-tab="bookings"><i class="fas fa-calendar-alt"></i> All Bookings</a></li>
+                        <li><a href="#" data-admin-tab="customers"><i class="fas fa-user-friends"></i> Customers</a></li>
+                        <li><a href="#" data-admin-tab="settings"><i class="fas fa-sliders-h"></i> Settings</a></li>
+                        <li><a href="#" data-admin-tab="reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    </ul>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Admin Dashboard Tab -->
+                    <div class="admin-tab-content active" data-admin-tab="dashboard">
+                        <h2 class="dashboard-title">System Overview</h2>
+                        
+                        <div class="admin-grid">
+                            <div class="admin-card">
+                                <div class="admin-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3 style="margin-bottom: 10px; color: var(--dark);">Total Bands</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--primary);">45</div>
+                                <div style="color: var(--success); font-size: 14px; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> 5 new this week
+                                </div>
+                            </div>
+                            
+                            <div class="admin-card">
+                                <div class="admin-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h3 style="margin-bottom: 10px; color: var(--dark);">Active Bookings</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--success);">127</div>
+                                <div style="color: var(--gray); font-size: 14px; margin-top: 5px;">This month</div>
+                            </div>
+                            
+                            <div class="admin-card">
+                                <div class="admin-icon">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </div>
+                                <h3 style="margin-bottom: 10px; color: var(--dark);">Revenue</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--success);">₹8,45,000</div>
+                                <div style="color: var(--success); font-size: 14px; margin-top: 5px;">
+                                    <i class="fas fa-arrow-up"></i> 22% growth
+                                </div>
+                            </div>
+                            
+                            <div class="admin-card">
+                                <div class="admin-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h3 style="margin-bottom: 10px; color: var(--dark);">Avg Rating</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--accent);">4.8</div>
+                                <div style="color: var(--gray); font-size: 14px; margin-top: 5px;">Based on 1,234 reviews</div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin: 40px 0 20px; color: var(--dark);">Recent System Activity</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Activity</th>
+                                        <th>User</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>10:30 AM</td>
+                                        <td>New Booking</td>
+                                        <td>Customer #1234</td>
+                                        <td>Shankar Band - Wedding</td>
+                                    </tr>
+                                    <tr>
+                                        <td>09:45 AM</td>
+                                        <td>Band Registered</td>
+                                        <td>New Band</td>
+                                        <td>Hyderabad Bhajan Mandali</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Yesterday</td>
+                                        <td>Payment Received</td>
+                                        <td>Booking #5678</td>
+                                        <td>₹75,000 - Mehfil Band</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div class="admin-tab-content" data-admin-tab="settings">
+                        <h2 class="dashboard-title">System Settings</h2>
+                        
+                        <div style="background: white; padding: 30px; border-radius: 15px; margin-top: 30px;">
+                            <form id="adminSettingsForm">
+                                <h3 style="margin-bottom: 20px; color: var(--dark);">General Settings</h3>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px;">
+                                    <div class="form-group">
+                                        <label>Admin Phone Number</label>
+                                        <input type="tel" class="form-control" id="adminPhone" value="9999999999">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Admin Email</label>
+                                        <input type="email" class="form-control" id="adminEmail" value="admin@bandwala.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Commission Rate (%)</label>
+                                        <input type="number" class="form-control" id="commissionRate" value="10">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Booking Fee (₹)</label>
+                                        <input type="number" class="form-control" id="bookingFee" value="500">
+                                    </div>
+                                </div>
+                                
+                                <h3 style="margin: 30px 0 20px; color: var(--dark);">WhatsApp Settings</h3>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                                    <div class="form-group">
+                                        <label>WhatsApp Business Number</label>
+                                        <input type="tel" class="form-control" id="whatsappNumber" value="9876543210">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Auto-Reply Message</label>
+                                        <textarea class="form-control" id="autoReplyMessage" rows="3">Thank you for contacting Band Wala Hyderabad. We'll get back to you shortly.</textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save Settings
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" onclick="resetSettings()">
+                                        <i class="fas fa-redo"></i> Reset to Default
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Book This Band</h2>
+                <button class="close-modal" onclick="closeModal('bookingModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Selected Band</label>
+                    <input type="text" class="form-control" id="selectedBand" readonly>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" class="form-control" id="bookingName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" class="form-control" id="bookingPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Event Date</label>
+                        <input type="date" class="form-control" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Event Type</label>
+                        <select class="form-control" id="bookingType" required>
+                            <option value="">Select type</option>
+                            <option>Wedding</option>
+                            <option>Bhajan/Kirtan</option>
+                            <option>Corporate Event</option>
+                            <option>Birthday Party</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Special Requirements</label>
+                    <textarea class="form-control" id="bookingNotes" rows="3" placeholder="Any specific requirements or instructions..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('bookingModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        // ===== DATA STORAGE =====
+        let appData = {
+            currentUser: null,
+            userRole: null,
+            
+            // Sample bands data
+            bands: [
+                {
+                    id: 1,
+                    name: "Shankar Wedding Band",
+                    category: "Wedding Band",
+                    price: "₹50,000 - ₹1,50,000",
+                    location: "Hyderabad",
+                    phone: "9876543210",
+                    whatsapp: "9876543210",
+                    rating: 4.9,
+                    reviews: 234,
+                    description: "Top wedding band with 200+ weddings experience",
+                    featured: true,
+                    verified: true
+                },
+                {
+                    id: 2,
+                    name: "Hyderabad Bhajan Mandali",
+                    category: "Bhajan Mandali",
+                    price: "₹15,000 - ₹40,000",
+                    location: "Old City",
+                    phone: "9876543211",
+                    whatsapp: "9876543211",
+                    rating: 4.8,
+                    reviews: 156,
+                    description: "Traditional bhajan/kirtan for all ceremonies",
+                    featured: true,
+                    verified: true
+                },
+                {
+                    id: 3,
+                    name: "DJ Rohit",
+                    category: "DJ Services",
+                    price: "₹25,000 - ₹70,000",
+                    location: "Hitech City",
+                    phone: "9876543212",
+                    whatsapp: "9876543212",
+                    rating: 4.7,
+                    reviews: 89,
+                    description: "Bollywood, Telugu, English music mix",
+                    featured: false,
+                    verified: true
+                },
+                {
+                    id: 4,
+                    name: "Mehfil Band",
+                    category: "Wedding Band",
+                    price: "₹1,00,000 - ₹3,00,000",
+                    location: "Jubilee Hills",
+                    phone: "9876543213",
+                    whatsapp: "9876543213",
+                    rating: 4.9,
+                    reviews: 189,
+                    description: "Ultra-premium band for luxury weddings",
+                    featured: true,
+                    verified: true
+                },
+                {
+                    id: 5,
+                    name: "Fusion Melodies",
+                    category: "Fusion Band",
+                    price: "₹50,000 - ₹1,20,000",
+                    location: "Banjara Hills",
+                    phone: "9876543214",
+                    whatsapp: "9876543214",
+                    rating: 4.6,
+                    reviews: 67,
+                    description: "Western + Indian classical fusion",
+                    featured: false,
+                    verified: true
+                }
+            ],
+
+            // Sample bookings data
+            bookings: [
+                {
+                    id: 1,
+                    bandId: 1,
+                    bandName: "Shankar Wedding Band",
+                    customerName: "Rajesh Kumar",
+                    customerPhone: "9876543210",
+                    eventDate: "2024-12-25",
+                    eventType: "Wedding",
+                    amount: "₹75,000",
+                    status: "confirmed",
+                    bookingDate: "2024-11-20"
+                },
+                {
+                    id: 2,
+                    bandId: 2,
+                    bandName: "Hyderabad Bhajan Mandali",
+                    customerName: "Priya Sharma",
+                    customerPhone: "9876543215",
+                    eventDate: "2024-12-20",
+                    eventType: "Bhajan/Kirtan",
+                    amount: "₹25,000",
+                    status: "pending",
+                    bookingDate: "2024-11-18"
+                }
+            ],
+
+            // Sample customers
+            customers: [
+                {
+                    id: 1,
+                    name: "Rajesh Kumar",
+                    phone: "9876543210",
+                    email: "rajesh@example.com",
+                    location: "Hyderabad",
+                    bookings: 3
+                },
+                {
+                    id: 2,
+                    name: "Priya Sharma",
+                    phone: "9876543215",
+                    email: "priya@example.com",
+                    location: "Secunderabad",
+                    bookings: 1
+                }
+            ],
+
+            // Admin settings
+            settings: {
+                adminPhone: "9999999999",
+                adminEmail: "admin@bandwala.com",
+                whatsappNumber: "9876543210",
+                commissionRate: 10,
+                bookingFee: 500,
+                autoReplyMessage: "Thank you for contacting Band Wala Hyderabad. We'll get back to you shortly."
+            }
+        };
+
+        // ===== INITIALIZE APP =====
+        function initializeApp() {
+            // Load data from localStorage if available
+            const savedData = localStorage.getItem('bandWalaData');
+            if (savedData) {
+                appData = JSON.parse(savedData);
+            }
+
+            // Setup event listeners
+            setupLoginOptions();
+            setupLoginForm();
+            setupTabNavigation();
+            setupBandTabs();
+            setupAdminTabs();
+            setupForms();
+
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            const savedRole = localStorage.getItem('userRole');
+            
+            if (savedUser && savedRole) {
+                appData.currentUser = JSON.parse(savedUser);
+                appData.userRole = savedRole;
+                showApp(savedRole);
+            }
+        }
+
+        // ===== LOGIN SYSTEM =====
+        function setupLoginOptions() {
+            const options = document.querySelectorAll('.login-option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    options.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const role = this.dataset.role;
+                    const passwordGroup = document.getElementById('passwordGroup');
+                    const loginLabel = document.getElementById('loginLabel');
+                    
+                    if (role === 'customer') {
+                        passwordGroup.style.display = 'none';
+                        loginLabel.textContent = 'Enter Phone Number';
+                        document.getElementById('loginPhone').placeholder = '+91 98765 43210';
+                    } else {
+                        passwordGroup.style.display = 'block';
+                        loginLabel.textContent = 'Enter Phone & Password';
+                        
+                        if (role === 'band') {
+                            document.getElementById('loginPhone').placeholder = '+91 98765 43210';
+                            document.getElementById('loginPassword').placeholder = 'band123';
+                        } else if (role === 'admin') {
+                            document.getElementById('loginPhone').placeholder = '+91 99999 99999';
+                            document.getElementById('loginPassword').placeholder = 'admin123';
+                        }
+                    }
+                });
+            });
+        }
+
+        function setupLoginForm() {
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const selectedOption = document.querySelector('.login-option.active');
+                const role = selectedOption.dataset.role;
+                const phone = document.getElementById('loginPhone').value.replace(/\D/g, '');
+                const password = document.getElementById('loginPassword').value;
+                
+                // Demo login logic
+                let loginSuccess = false;
+                let userData = null;
+                
+                if (role === 'customer') {
+                    // Customer can login with any number
+                    loginSuccess = true;
+                    userData = {
+                        name: "Rajesh Kumar",
+                        phone: phone,
+                        email: "customer@example.com",
+                        location: "Hyderabad"
+                    };
+                } 
+                else if (role === 'band') {
+                    // Band login: demo band number 9876543210, password: band123
+                    if (phone === '9876543210' && password === 'band123') {
+                        loginSuccess = true;
+                        userData = {
+                            name: "Shankar Wedding Band",
+                            phone: phone,
+                            category: "Wedding Band",
+                            price: "₹50,000 - ₹1,50,000",
+                            location: "Hyderabad"
+                        };
+                    }
+                }
+                else if (role === 'admin') {
+                    // Admin login: demo admin number 9999999999, password: admin123
+                    if (phone === '9999999999' && password === 'admin123') {
+                        loginSuccess = true;
+                        userData = {
+                            name: "Admin User",
+                            phone: phone,
+                            email: "admin@bandwala.com"
+                        };
+                    }
+                }
+                
+                if (loginSuccess) {
+                    appData.currentUser = userData;
+                    appData.userRole = role;
+                    
+                    // Save to localStorage
+                    localStorage.setItem('currentUser', JSON.stringify(userData));
+                    localStorage.setItem('userRole', role);
+                    localStorage.setItem('bandWalaData', JSON.stringify(appData));
+                    
+                    showApp(role);
+                    showNotification(`Welcome ${userData.name}!`, 'success');
+                } else {
+                    showNotification('Invalid credentials. Please try again.', 'error');
+                }
+            });
+        }
+
+        function showApp(role) {
+            document.getElementById('loginScreen').style.display = 'none';
+            
+            // Hide all apps first
+            document.querySelectorAll('.app-container').forEach(app => {
+                app.classList.remove('active');
+            });
+            
+            // Show the appropriate app
+            if (role === 'customer') {
+                document.getElementById('customerApp').classList.add('active');
+                loadCustomerData();
+            } else if (role === 'band') {
+                document.getElementById('bandApp').classList.add('active');
+                loadBandData();
+            } else if (role === 'admin') {
+                document.getElementById('adminApp').classList.add('active');
+                loadAdminData();
+            }
+        }
+
+        // ===== CUSTOMER FUNCTIONS =====
+        function loadCustomerData() {
+            loadBandsGrid();
+            loadCustomerBookings();
+            setupCustomerProfile();
+        }
+
+        function loadBandsGrid() {
+            const grid = document.getElementById('bandsGrid');
+            grid.innerHTML = '';
+            
+            appData.bands.forEach(band => {
+                const card = document.createElement('div');
+                card.className = 'band-card';
+                card.innerHTML = `
+                    <div class="band-image">
+                        ${band.featured ? '<div class="band-badge">⭐ FEATURED</div>' : ''}
+                        <div style="position: absolute; bottom: 15px; left: 15px; color: white; font-size: 14px;">
+                            <i class="fas fa-map-marker-alt"></i> ${band.location}
+                        </div>
+                    </div>
+                    <div class="band-content">
+                        <div class="band-header">
+                            <div>
+                                <h3 class="band-name">${band.name}</h3>
+                                <span class="band-category">${band.category}</span>
+                                ${band.verified ? '<span style="margin-left: 10px; color: var(--success); font-size: 12px;"><i class="fas fa-check-circle"></i> Verified</span>' : ''}
+                            </div>
+                            <div class="band-rating">
+                                ${'★'.repeat(Math.floor(band.rating))}${'☆'.repeat(5-Math.floor(band.rating))} ${band.rating}
+                                <span style="color: var(--gray); font-size: 12px;">(${band.reviews})</span>
+                            </div>
+                        </div>
+                        
+                        <p style="color: #666; margin: 15px 0; font-size: 14px;">${band.description}</p>
+                        
+                        <div class="band-price">${band.price}</div>
+                        
+                        <div class="band-actions">
+                            <a href="https://wa.me/${band.whatsapp}?text=Hello%20${encodeURIComponent(band.name)}%2C%20I%20want%20to%20book%20you%20for%20an%20event%20from%20Band%20Wala%20App." 
+                               target="_blank" class="btn" style="background: #25D366; color: white;">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <button class="btn btn-primary" onclick="openBooking('${band.name}')">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function loadCustomerBookings() {
+            const table = document.getElementById('customerBookingsTable').querySelector('tbody');
+            table.innerHTML = '';
+            
+            // Filter bookings for current customer
+            const customerBookings = appData.bookings.filter(
+                booking => booking.customerPhone === appData.currentUser.phone
+            );
+            
+            if (customerBookings.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-calendar-times" style="font-size: 40px; margin-bottom: 15px; display: block;"></i>
+                            No bookings yet
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            customerBookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${booking.bandName}</strong></td>
+                    <td>${formatDate(booking.eventDate)}</td>
+                    <td>${booking.eventType}</td>
+                    <td><strong>${booking.amount}</strong></td>
+                    <td>
+                        <span class="status-badge status-${booking.status}">
+                            ${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 14px;">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function setupCustomerProfile() {
+            const form = document.getElementById('customerProfileForm');
+            if (appData.currentUser) {
+                document.getElementById('customerName').value = appData.currentUser.name || '';
+                document.getElementById('customerPhone').value = appData.currentUser.phone || '';
+                document.getElementById('customerEmail').value = appData.currentUser.email || '';
+                document.getElementById('customerLocation').value = appData.currentUser.location || '';
+            }
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                appData.currentUser = {
+                    ...appData.currentUser,
+                    name: document.getElementById('customerName').value,
+                    phone: document.getElementById('customerPhone').value,
+                    email: document.getElementById('customerEmail').value,
+                    location: document.getElementById('customerLocation').value
+                };
+                localStorage.setItem('currentUser', JSON.stringify(appData.currentUser));
+                localStorage.setItem('bandWalaData', JSON.stringify(appData));
+                showNotification('Profile updated successfully!', 'success');
+            });
+        }
+
+        // ===== BAND FUNCTIONS =====
+        function loadBandData() {
+            loadBandBookings();
+            setupBandProfile();
+        }
+
+        function loadBandBookings() {
+            const table = document.getElementById('bandBookingsTable').querySelector('tbody');
+            table.innerHTML = '';
+            
+            // Filter bookings for current band (demo: band phone is 9876543210)
+            const bandBookings = appData.bookings.filter(
+                booking => booking.bandName === "Shankar Wedding Band"
+            );
+            
+            bandBookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${booking.customerName}</strong><br><small>${booking.customerPhone}</small></td>
+                    <td>${formatDate(booking.eventDate)}</td>
+                    <td>${booking.eventType}</td>
+                    <td><strong>${booking.amount}</strong></td>
+                    <td>
+                        <span class="status-badge status-${booking.status}">
+                            ${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-success" style="padding: 8px 15px; font-size: 14px; margin-right: 5px;">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-danger" style="padding: 8px 15px; font-size: 14px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function setupBandProfile() {
+            const form = document.getElementById('bandProfileForm');
+            const band = appData.bands.find(b => b.name === "Shankar Wedding Band");
+            
+            if (band) {
+                document.getElementById('bandName').value = band.name;
+                document.getElementById('bandCategory').value = band.category;
+                document.getElementById('bandPhone').value = band.phone;
+                document.getElementById('bandWhatsApp').value = band.whatsapp;
+                document.getElementById('bandPrice').value = band.price;
+                document.getElementById('bandLocation').value = band.location;
+                document.getElementById('bandDescription').value = band.description;
+            }
+        }
+
+        function saveBandProfile() {
+            const bandIndex = appData.bands.findIndex(b => b.name === "Shankar Wedding Band");
+            if (bandIndex !== -1) {
+                appData.bands[bandIndex] = {
+                    ...appData.bands[bandIndex],
+                    name: document.getElementById('bandName').value,
+                    category: document.getElementById('bandCategory').value,
+                    phone: document.getElementById('bandPhone').value,
+                    whatsapp: document.getElementById('bandWhatsApp').value,
+                    price: document.getElementById('bandPrice').value,
+                    location: document.getElementById('bandLocation').value,
+                    description: document.getElementById('bandDescription').value
+                };
+                
+                localStorage.setItem('bandWalaData', JSON.stringify(appData));
+                showNotification('Band profile updated successfully!', 'success');
+            }
+        }
+
+        // ===== ADMIN FUNCTIONS =====
+        function loadAdminData() {
+            loadAdminSettings();
+        }
+
+        function loadAdminSettings() {
+            const form = document.getElementById('adminSettingsForm');
+            const settings = appData.settings;
+            
+            document.getElementById('adminPhone').value = settings.adminPhone;
+            document.getElementById('adminEmail').value = settings.adminEmail;
+            document.getElementById('whatsappNumber').value = settings.whatsappNumber;
+            document.getElementById('commissionRate').value = settings.commissionRate;
+            document.getElementById('bookingFee').value = settings.bookingFee;
+            document.getElementById('autoReplyMessage').value = settings.autoReplyMessage;
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                appData.settings = {
+                    adminPhone: document.getElementById('adminPhone').value,
+                    adminEmail: document.getElementById('adminEmail').value,
+                    whatsappNumber: document.getElementById('whatsappNumber').value,
+                    commissionRate: parseInt(document.getElementById('commissionRate').value),
+                    bookingFee: parseInt(document.getElementById('bookingFee').value),
+                    autoReplyMessage: document.getElementById('autoReplyMessage').value
+                };
+                
+                localStorage.setItem('bandWalaData', JSON.stringify(appData));
+                showNotification('Settings saved successfully!', 'success');
+            });
+        }
+
+        function resetSettings() {
+            appData.settings = {
+                adminPhone: "9999999999",
+                adminEmail: "admin@bandwala.com",
+                whatsappNumber: "9876543210",
+                commissionRate: 10,
+                bookingFee: 500,
+                autoReplyMessage: "Thank you for contacting Band Wala Hyderabad. We'll get back to you shortly."
+            };
+            
+            loadAdminSettings();
+            showNotification('Settings reset to default!', 'info');
+        }
+
+        // ===== BOOKING FUNCTIONS =====
+        function openBooking(bandName) {
+            document.getElementById('selectedBand').value = bandName;
+            openModal('bookingModal');
+        }
+
+        function setupForms() {
+            // Booking form
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newBooking = {
+                    id: appData.bookings.length + 1,
+                    bandId: 1,
+                    bandName: document.getElementById('selectedBand').value,
+                    customerName: document.getElementById('bookingName').value,
+                    customerPhone: document.getElementById('bookingPhone').value,
+                    eventDate: document.getElementById('bookingDate').value,
+                    eventType: document.getElementById('bookingType').value,
+                    amount: "₹" + (Math.floor(Math.random() * 50000) + 50000),
+                    status: "pending",
+                    bookingDate: new Date().toISOString().split('T')[0]
+                };
+                
+                appData.bookings.push(newBooking);
+                localStorage.setItem('bandWalaData', JSON.stringify(appData));
+                
+                closeModal('bookingModal');
+                showNotification('Booking request submitted successfully!', 'success');
+                
+                // Refresh bookings if on customer app
+                if (appData.userRole === 'customer') {
+                    loadCustomerBookings();
+                }
+            });
+        }
+
+        // ===== NAVIGATION =====
+        function setupTabNavigation() {
+            // Customer tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.dataset.tab;
+                    
+                    // Update active tab button
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                        if (content.dataset.tab === tabName) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        function setupBandTabs() {
+            document.querySelectorAll('[data-band-tab]').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabName = this.dataset.bandTab;
+                    
+                    // Update active tab
+                    document.querySelectorAll('[data-band-tab]').forEach(t => {
+                        t.parentElement.querySelector('a').classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    document.querySelectorAll('.band-tab-content').forEach(content => {
+                        content.classList.remove('active');
+                        if (content.dataset.bandTab === tabName) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        function setupAdminTabs() {
+            document.querySelectorAll('[data-admin-tab]').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabName = this.dataset.adminTab;
+                    
+                    // Update active tab
+                    document.querySelectorAll('[data-admin-tab]').forEach(t => {
+                        t.parentElement.querySelector('a').classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    document.querySelectorAll('.admin-tab-content').forEach(content => {
+                        content.classList.remove('active');
+                        if (content.dataset.adminTab === tabName) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-IN', options);
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 9999; display: flex; align-items: center; gap: 15px; min-width: 300px; border-left: 5px solid ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--primary)'};">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                       style="color: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--primary)'}; font-size: 20px;"></i>
+                    <div>
+                        <strong style="display: block; margin-bottom: 5px; color: var(--dark);">${type === 'success' ? 'Success!' : type === 'error' ? 'Error!' : 'Notice'}</strong>
+                        <span style="color: var(--gray);">${message}</span>
+                    </div>
+                    <button onclick="this.parentElement.remove()" style="margin-left: auto; background: none; border: none; color: var(--gray); cursor: pointer;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function logout() {
+            appData.currentUser = null;
+            appData.userRole = null;
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('userRole');
+            
+            document.querySelectorAll('.app-container').forEach(app => {
+                app.classList.remove('active');
+            });
+            document.getElementById('loginScreen').style.display = 'flex';
+            
+            // Reset login form
+            document.querySelector('.login-option').click();
+            document.getElementById('loginForm').reset();
+        }
+
+        // ===== INITIAL SETUP =====
+        // Set default login option
+        document.querySelector('.login-option').click();
+    </script>
+</body>
+</html>
